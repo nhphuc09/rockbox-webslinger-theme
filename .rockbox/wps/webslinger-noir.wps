@@ -1,0 +1,80 @@
+# webslinger-noir: comic web-slinger Now Playing - Rockbox, iPod Video / Classic (320x240)
+%wd
+%X(backdrop.bmp)
+%Fl(2,24-Bangers.fnt)
+%Fl(3,15-JakartaSans.fnt)
+%Fl(4,18-Bangers.fnt)
+%Fl(5,12-JakartaSans-Bold.fnt)
+%xl(N,noart.bmp,0,0)
+%xl(B,pb_bg.bmp,0,0)
+%xl(E,eq.bmp,0,0,4)
+%xl(S,shuffle.bmp,24,6,2)
+%xl(V,prev.bmp,84,10)
+%xl(P,play.bmp,138,0,2)
+%xl(X,next.bmp,212,10)
+%xl(R,repeat.bmp,272,6,3)
+%xl(O,speaker.bmp,16,10)
+%xl(G,vol_bg.bmp,0,0)
+%Cl(0,0,100,100,c,c)
+%?mv<%Vd(v)|%Vd(c)>
+%?pE(15)<%Vd(q)|%Vd(a)>
+
+# header band: label, halftone equaliser, issue number
+%V(10,3,150,25,4)
+%Vf(F5F5F5)
+NOW PLAYING
+
+%V(108,9,14,12,-)
+%t(0.2)%?mp<|%xd(Ea)|%xd(Ea)>;%t(0.2)%?mp<|%xd(Eb)|%xd(Ea)>;%t(0.2)%?mp<|%xd(Ec)|%xd(Ea)>;%t(0.2)%?mp<|%xd(Ed)|%xd(Ea)>
+
+%V(160,3,150,25,4)
+%Vf(FFFFFF)
+%arISSUE %#%pp / %pe
+
+# album art in a comic panel (the panel is part of the backdrop)
+%V(16,44,100,100,-)
+%?C<%Cd|%xd(N)>
+
+%V(134,40,176,32,2)
+%Vf(FFFFFF)
+%s%?it<%it|%fn>
+
+# artist on the yellow caption box
+%V(138,77,166,20,3)
+%Vf(0A0A0E)
+%s%?ia<%ia|%?iA<%iA|Unknown Artist>>
+
+%Vl(a,134,104,176,20,3)
+%Vf(B2B2B8)
+%s%?id<%id|>
+
+%Vl(q,134,104,176,20,3)
+%Vf(F5F5F5)
+%sNEXT ISSUE: %?It<%It|%Fn>
+
+# web-strand progress bar and times
+%V(16,156,288,8,-)
+%pb(0,0,288,8,pb_fill.bmp,backdrop,B)
+
+%V(16,164,288,25,4)
+%Vf(FFFFFF)
+%al%pc%ar%pt
+
+# controls (hidden while the volume popup is up)
+%Vl(c,0,194,320,46,-)
+%?ps<%xd(Sb)|%xd(Sa)>
+%xd(V)
+%?mp<%xd(Pa)|%xd(Pb)|%xd(Pa)|%xd(Pa)|%xd(Pa)>
+%xd(X)
+%?mm<%xd(Ra)|%xd(Rb)|%xd(Rc)|%xd(Rb)|%xd(Rb)>
+
+# volume popup
+%Vl(v,0,194,320,46,-)
+%xd(O)
+
+%Vl(v,52,213,200,6,-)
+%pv(0,0,200,6,vol_fill.bmp,backdrop,G)
+
+%Vl(v,256,204,56,25,4)
+%Vf(FFFFFF)
+%ar%pv dB

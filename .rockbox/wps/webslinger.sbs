@@ -1,0 +1,108 @@
+# webslinger: comic web-slinger base skin (menus, browser, settings) - Rockbox, iPod Video / Classic (320x240)
+%wd
+%X(m_backdrop.bmp)
+%Fl(2,24-Bangers.fnt)
+%Fl(3,15-JakartaSans.fnt)
+%Fl(4,18-Bangers.fnt)
+%Fl(5,12-JakartaSans-Bold.fnt)
+%xl(n,m_noart.bmp,0,0)
+%xl(K,m_track.bmp,0,0)
+%xl(P,m_play.bmp,0,0,2)
+%xl(E,m_eq.bmp,0,0,4)
+%xl(U,m_burst.bmp,0,0)
+%xl(C,u_cap.bmp,0,0)
+%xl(L,s_lock.bmp,0,0,2)
+%xl(Z,s_bolt.bmp,0,0,2)
+%xl(T,s_batt.bmp,0,0)
+%xl(O,b_empty.bmp,0,0)
+%Cl(0,0,34,34,c,c)
+# which screen is this? (%cs: 10 quick screen, 11 pitch, 21 USB)
+%?if(%cs,=,21)<%Vd(u)%VI(usb)|%?if(%cs,=,10)<%Vd(q)%VI(full)|%?if(%cs,=,11)<%Vd(q)%VI(full)|%VI(list)%?mp<%Vd(z)|%Vd(m)>>>>
+%?if(%cs,=,21)<|%?if(%cs,=,10)<|%?if(%cs,=,11)<|%Vd(h)>>>
+%?bc<%Vd(g)|%?if(%bl,<,21)<%Vd(r)|%Vd(w)>>
+
+# list area used by every menu
+%Vi(list,12,48,296,132,-)
+
+# quick screen and pitch screen: Rockbox lays these out in 8 lines
+%Vi(full,12,50,296,186,-)
+
+# USB screen: Rockbox draws its own logo in the UI viewport, so make that one invisible pixel
+%Vi(usb,0,0,1,1,-)%Vf(C81622)%Vb(C81622)
+
+# status corner on every screen: lock (Hold), time, bolt (charging), battery with the real level
+%V(174,12,12,16,-)
+%?mh<%xd(Lb)|%xd(La)>
+
+%V(188,8,66,25,4)
+%Vf(FFFFFF)
+%ar%?cc<%cH:%cM|>
+
+%V(258,12,10,16,-)
+%?bc<%xd(Zb)|%xd(Za)>
+
+%V(272,11,38,19,-)
+%xd(T)
+
+%Vl(w,277,16,26,9,-)
+%bl(0,0,26,9,b_white.bmp,backdrop,O)
+
+%Vl(g,277,16,26,9,-)
+%bl(0,0,26,9,b_charge.bmp,backdrop,O)
+
+%Vl(r,277,16,26,9,-)
+%bl(0,0,26,9,b_low.bmp,backdrop,O)
+
+# header: page title in comic lettering
+%Vl(h,10,5,160,32,2)
+%Vf(FFFFFF)
+%s%?if(%Lt,=,Rockbox)<HOME|%?Lt<%Lt|HOME>>
+
+%Vl(q,10,5,160,32,2)
+%Vf(FFFFFF)
+%?if(%cs,=,10)<QUICK MENU|PITCH>
+
+# mini player comic panel (the panel itself is part of the backdrop)
+%Vl(m,12,194,34,34,-)
+%?C<%Cd|%xd(n)>
+
+%Vl(m,54,188,190,25,4)
+%Vf(FFFFFF)
+%s%?it<%it|%fn>
+
+%Vl(m,54,213,190,16,5)
+%Vf(B0BEE4)
+%s%?ia<%ia|%?iA<%iA|>>
+
+%Vl(m,250,205,14,12,-)
+%t(0.2)%?mp<|%xd(Ea)|%xd(Ea)>;%t(0.2)%?mp<|%xd(Eb)|%xd(Ea)>;%t(0.2)%?mp<|%xd(Ec)|%xd(Ea)>;%t(0.2)%?mp<|%xd(Ed)|%xd(Ea)>
+
+%Vl(m,276,196,30,30,-)
+%?mp<%xd(Pa)|%xd(Pb)|%xd(Pa)|%xd(Pa)|%xd(Pa)>
+
+%Vl(m,54,230,190,3,-)
+%pb(0,0,190,3,m_fill.bmp,backdrop,K)
+
+# when nothing is playing
+%Vl(z,6,198,308,25,4)
+%Vf(B0BEE4)
+%acNOTHING PLAYING
+
+# USB screen: comic burst and a caption box
+%Vl(u,10,5,160,32,2)
+%Vf(FFFFFF)
+USB
+
+%Vl(u,40,52,240,98,-)
+%xd(U)
+
+%Vl(u,20,156,284,32,-)
+%xd(C)
+
+%Vl(u,26,158,268,25,4)
+%Vf(0A0A0E)
+%acDON'T UNPLUG YET!
+
+%Vl(u,6,205,308,17,5)
+%Vf(B0BEE4)
+%acEject the iPod on your computer first
