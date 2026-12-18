@@ -11,6 +11,8 @@
 %xl(E,m_eq.bmp,0,0,4)
 %xl(U,m_burst.bmp,0,0)
 %xl(C,u_cap.bmp,0,0)
+%xl(H,u_head.bmp,0,0)
+%xl(Q,u_note.bmp,0,0)
 %xl(L,s_lock.bmp,0,0,2)
 %xl(Z,s_bolt.bmp,0,0,2)
 %xl(T,s_batt.bmp,0,0)
@@ -88,10 +90,11 @@
 %Vf(B0BEE4)
 %acNOTHING PLAYING
 
-# USB screen: comic burst and a caption box
-%Vl(u,10,5,160,32,2)
-%Vf(FFFFFF)
-USB
+# USB screen: comic burst and a caption box.
+# Every word here is part of an image: while USB is connected Rockbox closes the .fnt files and
+# can only draw glyphs that happen to be in the font cache already, so new text would come out blank.
+%Vl(u,10,5,160,32,-)
+%xd(H)
 
 %Vl(u,40,52,240,98,-)
 %xd(U)
@@ -99,10 +102,5 @@ USB
 %Vl(u,20,156,284,32,-)
 %xd(C)
 
-%Vl(u,26,158,268,25,4)
-%Vf(0A0A0E)
-%acDON'T UNPLUG YET!
-
-%Vl(u,6,205,308,17,5)
-%Vf(B0BEE4)
-%acEject the iPod on your computer first
+%Vl(u,6,205,308,17,-)
+%xd(Q)
